@@ -1,0 +1,14 @@
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+.vscode/
+.DS_Store
+Thumbs.db
