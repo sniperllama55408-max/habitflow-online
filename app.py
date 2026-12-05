@@ -17,23 +17,85 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .stApp {
-        background: linear-gradient(145deg, #101526, #171b30);
-        color: #f3f4fa;
+    :root {
+        color-scheme: light;
+        --hf-ink: #292443;
+        --hf-muted: #706b88;
+        --hf-purple: #7658e9;
+        --hf-blue: #438ee6;
     }
+    html, body, [data-testid="stAppViewContainer"], .stApp,
+    [data-testid="stMain"], [data-testid="stMainBlockContainer"] {
+        background: transparent !important;
+        color: var(--hf-ink) !important;
+    }
+    [data-testid="stAppViewContainer"] {
+        background:
+            radial-gradient(ellipse at 8% 5%, rgba(255, 199, 219, 0.55), transparent 34%),
+            radial-gradient(ellipse at 92% 8%, rgba(177, 218, 255, 0.58), transparent 35%),
+            radial-gradient(ellipse at 75% 95%, rgba(205, 192, 255, 0.48), transparent 38%),
+            linear-gradient(135deg, #fff9f6 0%, #f5f2ff 52%, #eff8ff 100%) !important;
+        min-height: 100vh;
+    }
+    [data-testid="stHeader"] { background: rgba(255,255,255,0.28) !important; }
+    [data-testid="stSidebar"] {
+        background: rgba(255,255,255,0.72) !important;
+        border-right: 1px solid rgba(125,108,180,0.12);
+    }
+    .block-container { max-width: 1320px; padding-top: 2.2rem; padding-bottom: 3rem; }
+    h1, h2, h3, h4, p, label, [data-testid="stMarkdownContainer"] {
+        color: #302a4b;
+    }
+    h1, h2, h3 { letter-spacing: -0.045em; }
     [data-testid="stMetric"] {
-        background: #20263b;
-        border: 1px solid #343c55;
+        background: rgba(255,255,255,0.82);
+        border: 1px solid rgba(255,255,255,0.95);
         padding: 18px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(75,65,125,0.08);
+    }
+    [data-testid="stMetricLabel"], [data-testid="stMetricValue"],
+    [data-testid="stMetricDelta"] { color: #302a4b !important; }
+    [data-testid="stTabs"] [data-baseweb="tab-list"] {
+        gap: 0.35rem;
+        border-bottom: 1px solid #e8e3f2;
+    }
+    [data-testid="stTabs"] button[role="tab"] {
+        color: #716b87 !important;
+        font-weight: 700;
+        border-radius: 12px 12px 0 0;
+    }
+    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+        color: #674bd2 !important;
+        background: rgba(255,255,255,0.72) !important;
+    }
+    div.stButton > button, [data-testid="stDownloadButton"] button,
+    [data-testid="stFormSubmitButton"] button {
+        border-radius: 11px;
+        min-height: 42px;
+        border: 1px solid #ded8f3;
+        color: #51418f;
+        background: rgba(255,255,255,0.86);
+        font-weight: 650;
+    }
+    div.stButton > button:hover, [data-testid="stDownloadButton"] button:hover {
+        border-color: #9b88eb;
+        color: #5d45c4;
+        background: #f4f0ff;
+    }
+    [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+    [data-testid="stDateInput"] input, [data-testid="stSelectbox"] div[data-baseweb="select"] {
+        background: rgba(255,255,255,0.9);
+        color: #302a4b;
+        border-color: #e2ddef;
+        border-radius: 10px;
+    }
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        background: rgba(255,255,255,0.8);
         border-radius: 14px;
     }
-    div.stButton > button {
-        border-radius: 10px;
-        min-height: 42px;
-    }
-    h1, h2, h3 {
-        letter-spacing: -0.5px;
-    }
+    [data-testid="stAlert"] { border-radius: 13px; }
+    hr { border-color: rgba(118,88,233,0.14); }
 </style>
 """, unsafe_allow_html=True)
 
@@ -352,7 +414,7 @@ with tab_analytics:
             title="Daily completion trend",
         )
         fig.update_layout(
-            template="plotly_dark",
+            template="plotly_white",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
             yaxis_range=[0, 100],
@@ -375,7 +437,7 @@ with tab_analytics:
             title="Which habits are you maintaining?",
         )
         fig2.update_layout(
-            template="plotly_dark",
+            template="plotly_white",
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
         )
@@ -416,12 +478,12 @@ with tab_analytics:
 
         fig3 = px.imshow(
             heat_pivot,
-            color_continuous_scale=["#252b40", "#21c997"],
+            color_continuous_scale=["#e8e2f7", "#22b98a"],
             aspect="auto",
             title="Green = completed · Dark = not completed",
         )
         fig3.update_layout(
-            template="plotly_dark",
+            template="plotly_white",
             paper_bgcolor="rgba(0,0,0,0)",
         )
         st.plotly_chart(fig3, use_container_width=True)
@@ -520,12 +582,12 @@ with tab_analytics:
                 texttemplate="%{text}",
                 textfont={"size": 16, "color": "white"},
                 colorscale=[
-                    [0.00, "#34394c"],
-                    [0.32, "#34394c"],
+                    [0.00, "#e7e2f1"],
+                    [0.32, "#e7e2f1"],
                     [0.33, "#20b486"],
                     [0.65, "#20b486"],
-                    [0.66, "#252b40"],
-                    [1.00, "#252b40"],
+                    [0.66, "#f5f2fb"],
+                    [1.00, "#f5f2fb"],
                 ],
                 zmin=0,
                 zmax=2,
@@ -541,7 +603,7 @@ with tab_analytics:
 
         fig_calendar.update_layout(
             title=month_choice.strftime("%B %Y"),
-            template="plotly_dark",
+            template="plotly_white",
             height=330,
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
@@ -653,7 +715,7 @@ with tab_analytics:
             )
 
             comparison_fig.update_layout(
-                template="plotly_dark",
+                template="plotly_white",
                 showlegend=False,
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
@@ -686,11 +748,11 @@ with tab_analytics:
                 y="Completion rate (%)",
                 range_y=[0, 100],
                 color="Completion rate (%)",
-                color_continuous_scale=["#34394c", "#20c997"],
+                color_continuous_scale=["#e8e2f7", "#22b98a"],
             )
 
             weekday_fig.update_layout(
-                template="plotly_dark",
+                template="plotly_white",
                 coloraxis_showscale=False,
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
