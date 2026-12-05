@@ -227,11 +227,11 @@ def _render_auth_styles():
 
         /* Registration / login panel */
         [data-testid="stVerticalBlockBorderWrapper"] {
-            background: rgba(255, 255, 255, 0.88) !important;
-            border: 1px solid rgba(255, 255, 255, 0.95) !important;
+            background: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.98) !important;
             border-radius: 25px !important;
-            box-shadow: 0 24px 75px rgba(79, 67, 139, 0.15) !important;
-            padding: 1.5rem 1.55rem 1.25rem 1.55rem !important;
+            box-shadow: 0 24px 75px rgba(79, 67, 139, 0.19) !important;
+            padding: 1.6rem 1.65rem 1.3rem 1.65rem !important;
             backdrop-filter: blur(18px);
         }
         [data-testid="stVerticalBlockBorderWrapper"] h3,
@@ -241,6 +241,17 @@ def _render_auth_styles():
         }
         [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] {
             color: #77718d !important;
+        }
+
+        /* Keep the form itself visually seamless inside the white card. */
+        [data-testid="stForm"] {
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+        [data-testid="stForm"] [data-testid="stVerticalBlock"] {
+            gap: 0.8rem;
         }
 
         [data-testid="stTabs"] [data-baseweb="tab-list"] {
@@ -285,7 +296,7 @@ def _render_auth_styles():
             min-height: 3rem;
             border: 0 !important;
             border-radius: 12px !important;
-            color: #fff !important;
+            color: #ffffff !important;
             font-weight: 750 !important;
             background: linear-gradient(100deg, #7658e9, #438ee6) !important;
             box-shadow: 0 10px 22px rgba(104, 86, 219, 0.23);
@@ -294,6 +305,17 @@ def _render_auth_styles():
         [data-testid="stFormSubmitButton"] button:hover {
             filter: brightness(1.06);
             transform: translateY(-1px);
+        }
+        [data-testid="stFormSubmitButton"] button,
+        [data-testid="stFormSubmitButton"] button p,
+        [data-testid="stFormSubmitButton"] button span {
+            color: #ffffff !important;
+        }
+        [data-testid="stTextInput"] button {
+            color: #6552b8 !important;
+            background: #f0edff !important;
+            border: 1px solid #e4defa !important;
+            border-radius: 0 10px 10px 0 !important;
         }
         [data-testid="stAlert"] {
             border-radius: 12px;
