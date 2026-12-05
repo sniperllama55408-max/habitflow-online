@@ -105,129 +105,215 @@ def verify_user(email, password):
 
 
 def _render_auth_styles():
-    """Apply styling only while the signed-out authentication screen is visible."""
+    """Apply the bright HabitFlow theme to the complete signed-out page."""
     st.markdown(
         """
         <style>
-        /* Keep the signed-out screen focused and comfortably narrow. */
-        .block-container {
-            max-width: 920px;
-            padding-top: 3rem;
-            padding-bottom: 3rem;
+        /* Full-page Aurora theme */
+        :root {
+            color-scheme: light;
+            --hf-ink: #252044;
+            --hf-muted: #706b88;
+            --hf-purple: #7557e8;
+            --hf-blue: #4b8fe8;
+        }
+
+        html, body, [data-testid="stAppViewContainer"], .stApp,
+        [data-testid="stMain"], [data-testid="stMainBlockContainer"] {
+            background: transparent !important;
         }
 
         [data-testid="stAppViewContainer"] {
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(38, 93, 168, 0.20), transparent 48%),
-                linear-gradient(180deg, #0b1220 0%, #101a2d 100%);
+                radial-gradient(ellipse at 12% 12%, rgba(255, 190, 216, 0.72), transparent 34%),
+                radial-gradient(ellipse at 88% 18%, rgba(165, 211, 255, 0.78), transparent 36%),
+                radial-gradient(ellipse at 72% 88%, rgba(198, 181, 255, 0.72), transparent 38%),
+                linear-gradient(135deg, #fff7f4 0%, #f4f1ff 48%, #eef8ff 100%) !important;
+            min-height: 100vh;
         }
 
-        .hf-brand {
-            text-align: center;
-            margin: 0 auto 1.5rem auto;
+        [data-testid="stHeader"] {
+            background: rgba(255, 255, 255, 0.20) !important;
+        }
+
+        .block-container {
+            max-width: 1160px;
+            padding: 3.2rem 2rem 3.5rem 2rem;
+        }
+
+        /* Two-column welcome area */
+        .hf-hero {
+            padding: 2.2rem 1.8rem 2rem 0.2rem;
+            color: var(--hf-ink);
+        }
+        .hf-brandline {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 2.5rem;
         }
         .hf-mark {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 58px;
-            height: 58px;
-            border-radius: 18px;
-            color: #ffffff;
-            font-size: 27px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #3978d5, #6b5ce7);
-            box-shadow: 0 10px 30px rgba(55, 112, 210, 0.28);
-            margin-bottom: 0.9rem;
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            border-radius: 17px;
+            color: #fff;
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #7658ec, #4a91ed);
+            box-shadow: 0 12px 28px rgba(105, 91, 225, 0.28);
         }
-        .hf-brand h1 {
-            color: #f4f7ff;
-            font-size: clamp(2rem, 5vw, 2.65rem);
-            line-height: 1.1;
-            font-weight: 750;
+        .hf-brandname {
+            color: #29234a;
+            font-size: 1.45rem;
+            font-weight: 800;
             letter-spacing: -0.045em;
-            margin: 0;
         }
-        .hf-brand p {
-            color: #aab8d0;
-            font-size: 1rem;
-            margin: 0.65rem 0 0 0;
+        .hf-eyebrow {
+            display: inline-block;
+            padding: 0.42rem 0.8rem;
+            border: 1px solid rgba(117, 87, 232, 0.18);
+            border-radius: 999px;
+            color: #684fce;
+            background: rgba(255,255,255,0.58);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.15rem;
+        }
+        .hf-hero h1 {
+            color: #29234a;
+            font-size: clamp(2.35rem, 5vw, 3.65rem);
+            line-height: 1.06;
+            font-weight: 820;
+            letter-spacing: -0.06em;
+            margin: 0 0 1rem 0;
+        }
+        .hf-hero h1 span {
+            background: linear-gradient(100deg, #7557e8 10%, #398edc 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hf-hero-copy {
+            max-width: 440px;
+            color: #68627f;
+            font-size: 1.06rem;
+            line-height: 1.75;
+            margin-bottom: 1.8rem;
+        }
+        .hf-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #494463;
+            font-size: 0.96rem;
+            font-weight: 600;
+            margin: 0.85rem 0;
+        }
+        .hf-feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 31px;
+            height: 31px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.78);
+            box-shadow: 0 4px 14px rgba(72, 61, 130, 0.08);
         }
 
+        /* Registration / login panel */
         [data-testid="stVerticalBlockBorderWrapper"] {
-            background: rgba(18, 29, 49, 0.88);
-            border: 1px solid rgba(151, 177, 218, 0.17);
-            border-radius: 22px;
-            box-shadow: 0 22px 70px rgba(0, 0, 0, 0.25);
-            padding: 1.35rem 1.5rem 1.15rem 1.5rem;
+            background: rgba(255, 255, 255, 0.88) !important;
+            border: 1px solid rgba(255, 255, 255, 0.95) !important;
+            border-radius: 25px !important;
+            box-shadow: 0 24px 75px rgba(79, 67, 139, 0.15) !important;
+            padding: 1.5rem 1.55rem 1.25rem 1.55rem !important;
+            backdrop-filter: blur(18px);
+        }
+        [data-testid="stVerticalBlockBorderWrapper"] h3,
+        [data-testid="stVerticalBlockBorderWrapper"] h4 {
+            color: #29234a !important;
+            letter-spacing: -0.035em;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stCaptionContainer"] {
+            color: #77718d !important;
         }
 
         [data-testid="stTabs"] [data-baseweb="tab-list"] {
-            gap: 0.45rem;
-            border-bottom: 1px solid rgba(151, 177, 218, 0.16);
+            gap: 0.5rem;
+            border-bottom: 1px solid #ece9f5;
         }
         [data-testid="stTabs"] button[role="tab"] {
-            color: #aab8d0;
-            border-radius: 10px 10px 0 0;
-            padding: 0.7rem 1.15rem;
-            font-weight: 650;
+            color: #77718d !important;
+            border-radius: 11px 11px 0 0;
+            padding: 0.72rem 1rem;
+            font-weight: 700;
         }
         [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-            color: #ffffff;
-            background: rgba(70, 119, 202, 0.16);
+            color: #674bd2 !important;
+            background: #f2efff !important;
+        }
+        [data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+            background: linear-gradient(90deg, #7958e9, #4b91e8) !important;
         }
 
         [data-testid="stTextInput"] label {
-            color: #dce6f7;
-            font-weight: 600;
+            color: #45405e !important;
+            font-weight: 650 !important;
         }
         [data-testid="stTextInput"] input {
-            background: #0d1728;
-            color: #f4f7ff;
-            border: 1px solid #344763;
-            border-radius: 10px;
-            min-height: 2.85rem;
+            background: #fbfaff !important;
+            color: #292443 !important;
+            border: 1px solid #e4e0f0 !important;
+            border-radius: 11px !important;
+            min-height: 2.9rem;
         }
         [data-testid="stTextInput"] input:focus {
-            border-color: #6d9ff0;
-            box-shadow: 0 0 0 1px #6d9ff0;
+            border-color: #8a70ed !important;
+            box-shadow: 0 0 0 1px #8a70ed !important;
         }
         [data-testid="stTextInput"] input::placeholder {
-            color: #8292ab;
+            color: #aaa4bd !important;
         }
 
         [data-testid="stFormSubmitButton"] button {
             width: 100%;
-            min-height: 2.9rem;
-            border: 0;
-            border-radius: 10px;
-            color: #ffffff;
-            font-weight: 700;
-            background: linear-gradient(100deg, #3978d5, #625fe0);
+            min-height: 3rem;
+            border: 0 !important;
+            border-radius: 12px !important;
+            color: #fff !important;
+            font-weight: 750 !important;
+            background: linear-gradient(100deg, #7658e9, #438ee6) !important;
+            box-shadow: 0 10px 22px rgba(104, 86, 219, 0.23);
             transition: filter 150ms ease, transform 150ms ease;
         }
         [data-testid="stFormSubmitButton"] button:hover {
-            filter: brightness(1.12);
+            filter: brightness(1.06);
             transform: translateY(-1px);
         }
-
         [data-testid="stAlert"] {
             border-radius: 12px;
         }
         .hf-footnote {
-            color: #8fa1bc;
+            color: #8b849f !important;
             text-align: center;
             font-size: 0.82rem;
-            margin: 1.2rem 0 0.2rem 0;
+            margin: 1.1rem 0 0.2rem 0;
         }
 
-        @media (max-width: 640px) {
-            .block-container {
-                padding: 1.5rem 1rem 2rem 1rem;
-            }
+        /* Dashboard light-theme foundations, also applied after login */
+        @media (max-width: 760px) {
+            .block-container { padding: 1.5rem 1rem 2rem 1rem; }
+            .hf-hero { padding: 0.5rem 0 1rem 0; }
+            .hf-brandline { margin-bottom: 1.3rem; }
+            .hf-hero h1 { font-size: 2.35rem; }
             [data-testid="stVerticalBlockBorderWrapper"] {
-                padding: 1rem 0.85rem;
-                border-radius: 16px;
+                padding: 1rem 0.9rem !important;
+                border-radius: 18px !important;
             }
         }
         </style>
@@ -242,22 +328,35 @@ def show_authentication():
 
     _render_auth_styles()
 
-    st.markdown(
-        """
-        <div class="hf-brand">
-            <div class="hf-mark">H</div>
-            <h1>HabitFlow</h1>
-            <p>Build better habits, one day at a time.</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    left, right = st.columns([1.08, 0.92], gap="large")
 
-    left, center, right = st.columns([1, 1.65, 1])
-    with center:
+    with left:
+        st.markdown(
+            """
+            <div class="hf-hero">
+                <div class="hf-brandline">
+                    <div class="hf-mark">H</div>
+                    <div class="hf-brandname">HabitFlow</div>
+                </div>
+                <div class="hf-eyebrow">A LITTLE BETTER, EVERY DAY ✨</div>
+                <h1>Make your habits<br><span>flow naturally.</span></h1>
+                <div class="hf-hero-copy">
+                    Turn small daily actions into meaningful progress.
+                    Build your routine, celebrate your streaks and see
+                    how far you have come.
+                </div>
+                <div class="hf-feature"><span class="hf-feature-icon">✓</span> Track your daily habits with ease</div>
+                <div class="hf-feature"><span class="hf-feature-icon">↗</span> Discover your progress and patterns</div>
+                <div class="hf-feature"><span class="hf-feature-icon">✦</span> Keep your momentum going</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with right:
         with st.container(border=True):
-            st.markdown("#### Welcome")
-            st.caption("Create your account or sign in to continue.")
+            st.markdown("### Welcome to HabitFlow")
+            st.caption("Create your free account or sign in to continue.")
 
             register_tab, login_tab = st.tabs(["Create account", "Log in"])
 
