@@ -23,6 +23,7 @@ st.markdown("""
         --hf-muted: #706b88;
         --hf-purple: #7658e9;
         --hf-blue: #438ee6;
+        --hf-line: #e9e4f4;
     }
     html, body, [data-testid="stAppViewContainer"], .stApp,
     [data-testid="stMain"], [data-testid="stMainBlockContainer"] {
@@ -31,31 +32,41 @@ st.markdown("""
     }
     [data-testid="stAppViewContainer"] {
         background:
-            radial-gradient(ellipse at 8% 5%, rgba(255, 199, 219, 0.55), transparent 34%),
-            radial-gradient(ellipse at 92% 8%, rgba(177, 218, 255, 0.58), transparent 35%),
-            radial-gradient(ellipse at 75% 95%, rgba(205, 192, 255, 0.48), transparent 38%),
+            radial-gradient(ellipse at 8% 5%, rgba(255, 199, 219, 0.60), transparent 34%),
+            radial-gradient(ellipse at 92% 8%, rgba(177, 218, 255, 0.62), transparent 35%),
+            radial-gradient(ellipse at 75% 95%, rgba(205, 192, 255, 0.54), transparent 38%),
             linear-gradient(135deg, #fff9f6 0%, #f5f2ff 52%, #eff8ff 100%) !important;
         min-height: 100vh;
     }
-    [data-testid="stHeader"] { background: rgba(255,255,255,0.28) !important; }
+    [data-testid="stHeader"] { background: rgba(255,255,255,0.38) !important; }
     [data-testid="stSidebar"] {
-        background: rgba(255,255,255,0.72) !important;
-        border-right: 1px solid rgba(125,108,180,0.12);
+        background: rgba(255,255,255,0.88) !important;
+        border-right: 1px solid rgba(125,108,180,0.14);
     }
     .block-container { max-width: 1320px; padding-top: 2.2rem; padding-bottom: 3rem; }
-    h1, h2, h3, h4, p, label, [data-testid="stMarkdownContainer"] {
+    h1, h2, h3, h4, h5, p, label, [data-testid="stMarkdownContainer"] {
         color: #302a4b;
     }
     h1, h2, h3 { letter-spacing: -0.045em; }
+    [data-testid="stCaptionContainer"] { color: #77718d !important; }
+
+    /* Consistent soft-white surfaces for dashboard sections. */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background: rgba(255,255,255,0.94) !important;
+        border: 1px solid rgba(255,255,255,0.98) !important;
+        border-radius: 19px !important;
+        box-shadow: 0 10px 32px rgba(75,65,125,0.075) !important;
+    }
     [data-testid="stMetric"] {
-        background: rgba(255,255,255,0.82);
-        border: 1px solid rgba(255,255,255,0.95);
+        background: rgba(255,255,255,0.94);
+        border: 1px solid rgba(255,255,255,0.98);
         padding: 18px;
         border-radius: 18px;
         box-shadow: 0 10px 30px rgba(75,65,125,0.08);
     }
     [data-testid="stMetricLabel"], [data-testid="stMetricValue"],
     [data-testid="stMetricDelta"] { color: #302a4b !important; }
+
     [data-testid="stTabs"] [data-baseweb="tab-list"] {
         gap: 0.35rem;
         border-bottom: 1px solid #e8e3f2;
@@ -67,35 +78,68 @@ st.markdown("""
     }
     [data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
         color: #674bd2 !important;
-        background: rgba(255,255,255,0.72) !important;
+        background: rgba(255,255,255,0.82) !important;
     }
-    div.stButton > button, [data-testid="stDownloadButton"] button,
-    [data-testid="stFormSubmitButton"] button {
+
+    /* Clear, consistent form controls. */
+    [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+    [data-testid="stDateInput"] input, [data-testid="stSelectbox"] div[data-baseweb="select"],
+    [data-testid="stMultiSelect"] div[data-baseweb="select"] {
+        background: #ffffff !important;
+        color: #302a4b !important;
+        border-color: #e2ddef !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stTextInput"] label, [data-testid="stNumberInput"] label,
+    [data-testid="stDateInput"] label, [data-testid="stSelectbox"] label {
+        color: #45405e !important;
+        font-weight: 600;
+    }
+
+    /* Primary actions use the HabitFlow purple-to-blue gradient. */
+    [data-testid="stFormSubmitButton"] button,
+    [data-testid="stButton"] button[kind="primary"] {
+        color: #ffffff !important;
+        background: linear-gradient(100deg, #7658e9, #438ee6) !important;
+        border: 0 !important;
+        border-radius: 11px !important;
+        min-height: 42px;
+        font-weight: 700 !important;
+        box-shadow: 0 8px 20px rgba(104,86,219,0.18);
+    }
+    [data-testid="stFormSubmitButton"] button p,
+    [data-testid="stFormSubmitButton"] button span,
+    [data-testid="stButton"] button[kind="primary"] p,
+    [data-testid="stButton"] button[kind="primary"] span {
+        color: #ffffff !important;
+    }
+    [data-testid="stButton"] button, [data-testid="stDownloadButton"] button {
         border-radius: 11px;
         min-height: 42px;
         border: 1px solid #ded8f3;
         color: #51418f;
-        background: rgba(255,255,255,0.86);
+        background: rgba(255,255,255,0.94);
         font-weight: 650;
     }
-    div.stButton > button:hover, [data-testid="stDownloadButton"] button:hover {
+    [data-testid="stButton"] button:hover, [data-testid="stDownloadButton"] button:hover {
         border-color: #9b88eb;
         color: #5d45c4;
         background: #f4f0ff;
     }
-    [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
-    [data-testid="stDateInput"] input, [data-testid="stSelectbox"] div[data-baseweb="select"] {
-        background: rgba(255,255,255,0.9);
-        color: #302a4b;
-        border-color: #e2ddef;
-        border-radius: 10px;
-    }
     [data-testid="stDataFrame"], [data-testid="stTable"] {
-        background: rgba(255,255,255,0.8);
+        background: rgba(255,255,255,0.9);
         border-radius: 14px;
+    }
+    [data-testid="stExpander"] {
+        background: rgba(255,255,255,0.72);
+        border: 1px solid var(--hf-line);
+        border-radius: 13px;
     }
     [data-testid="stAlert"] { border-radius: 13px; }
     hr { border-color: rgba(118,88,233,0.14); }
+    @media (max-width: 760px) {
+        .block-container { padding: 1.25rem 0.9rem 2rem 0.9rem; }
+    }
 </style>
 """, unsafe_allow_html=True)
 
