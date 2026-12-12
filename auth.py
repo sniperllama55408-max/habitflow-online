@@ -494,6 +494,19 @@ def _render_auth_styles():
             box-shadow: none !important;
         }
 
+        /* Exact DevTools class on the password visibility surface. */
+        .st-emotion-cache-iata9j,
+        .st-emotion-cache-iata9j:hover,
+        .st-emotion-cache-iata9j:focus,
+        .st-emotion-cache-iata9j:active {
+            background: #f0edff !important;
+            background-color: #f0edff !important;
+            background-image: none !important;
+            border-color: #e4defa !important;
+            color: #6552b8 !important;
+            box-shadow: none !important;
+        }
+
         .hf-footnote {
             color: #8b849f !important;
             text-align: center;
