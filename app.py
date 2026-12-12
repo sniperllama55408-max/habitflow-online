@@ -562,7 +562,24 @@ with tab_analytics:
             period_data["habit_id"].isin(habits["id"])
         ].copy()
 
-        total_possible = len(habits) * period_days
+        # A habit should only be measured from the day it was created.
+        # Otherwise recently added habits appear unfairly unsuccessful.
+        habit_created_on = {}
+        for _, habit in habits.iterrows():
+            created_value = pd.to_datetime(
+                habit.get("created_at"), errors="coerce"
+            )
+            habit_created_on[int(habit["id"])] = (
+                created_value.date()
+                if not pd.isna(created_value)
+                else date.today()
+            )
+
+        eligible_days_by_habit = {
+            hid: sum(1 for d in date_range if created_on <= d)
+            for hid, created_on in habit_created_on.items()
+        }
+        total_possible = sum(eligible_days_by_habit.values())
         total_done = len(period_data)
         overall = (
             round(100 * total_done / total_possible)
@@ -581,12 +598,14 @@ with tab_analytics:
                 ].tolist()
             )
             count = len(done_days)
-            rate = round(100 * count / period_days)
+            eligible_days = eligible_days_by_habit[hid]
+            rate = round(100 * count / eligible_days) if eligible_days else 0
 
             rows.append({
                 "Habit": habit["name"],
                 "Category": habit["category"],
                 "Completed days": count,
+                "Eligible days": eligible_days,
                 "Completion rate (%)": rate,
             })
 
@@ -612,9 +631,19 @@ with tab_analytics:
             "Completed habits": [
                 daily_counts.get(d, 0) for d in date_range
             ],
+            "Eligible habits": [
+                sum(1 for created_on in habit_created_on.values() if created_on <= d)
+                for d in date_range
+            ],
         })
         daily_df["Completion (%)"] = (
-            daily_df["Completed habits"] / len(habits) * 100
+            daily_df.apply(
+                lambda row: (
+                    100 * row["Completed habits"] / row["Eligible habits"]
+                    if row["Eligible habits"] else 0
+                ),
+                axis=1,
+            )
         )
 
         fig = px.area(
@@ -673,10 +702,14 @@ with tab_analytics:
             )
 
             for d in date_range:
+                created_on = habit_created_on[hid]
                 heat_rows.append({
                     "Habit": habit["name"],
                     "Date": d,
-                    "Completed": int(d in done_days),
+                    # Blank means the habit did not exist yet.
+                    "Completed": (
+                        int(d in done_days) if d >= created_on else None
+                    ),
                 })
 
         heat_df = pd.DataFrame(heat_rows)
@@ -872,11 +905,18 @@ with tab_analytics:
                 if d.weekday() == weekday_number
             ]
 
-            possible = len(matching_days) * len(habits)
+            possible = sum(
+                1
+                for hid, created_on in habit_created_on.items()
+                for d in matching_days
+                if created_on <= d
+            )
 
             actual = sum(
                 1 for hid, d in completed_pairs
                 if d.weekday() == weekday_number
+                and hid in habit_created_on
+                and habit_created_on[hid] <= d
             )
 
             rate = round(100 * actual / possible) if possible else 0
@@ -895,9 +935,17 @@ with tab_analytics:
         weekend_dates = [d for d in date_range if d.weekday() >= 5]
 
         def group_completion_rate(days):
-            possible = len(days) * len(habits)
+            possible = sum(
+                1
+                for created_on in habit_created_on.values()
+                for d in days
+                if created_on <= d
+            )
             actual = sum(
-                1 for hid, d in completed_pairs if d in days
+                1 for hid, d in completed_pairs
+                if d in days
+                and hid in habit_created_on
+                and habit_created_on[hid] <= d
             )
             return round(100 * actual / possible) if possible else 0
 
@@ -1388,6 +1436,10 @@ with tab_manage:
 
     st.divider()
     st.markdown("### 🔔 Habit reminders")
+    st.caption(
+        "Save the times you want to follow. These settings are stored in your "
+        "account; automatic email or push notifications are not currently sent."
+    )
 
     reminder_habits = get_habits()
 
