@@ -228,11 +228,14 @@ def _render_auth_styles():
         /* Registration / login panel */
         [data-testid="stVerticalBlockBorderWrapper"] {
             background: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.98) !important;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            border: 1px solid #ffffff !important;
             border-radius: 25px !important;
-            box-shadow: 0 24px 75px rgba(79, 67, 139, 0.19) !important;
+            box-shadow: 0 24px 75px rgba(79, 67, 139, 0.16) !important;
             padding: 1.6rem 1.65rem 1.3rem 1.65rem !important;
-            backdrop-filter: blur(18px);
+            backdrop-filter: none !important;
+            opacity: 1 !important;
         }
         [data-testid="stVerticalBlockBorderWrapper"] h3,
         [data-testid="stVerticalBlockBorderWrapper"] h4 {
@@ -311,11 +314,26 @@ def _render_auth_styles():
         [data-testid="stFormSubmitButton"] button span {
             color: #ffffff !important;
         }
-        [data-testid="stTextInput"] button {
+        [data-testid="stTextInput"] button,
+        [data-testid="stTextInput"] button:hover,
+        [data-testid="stTextInput"] button:focus,
+        [data-testid="stTextInput"] div[data-baseweb="input"] button {
             color: #6552b8 !important;
             background: #f0edff !important;
+            background-color: #f0edff !important;
             border: 1px solid #e4defa !important;
+            border-left: 1px solid #e4defa !important;
             border-radius: 0 10px 10px 0 !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stTextInput"] button svg {
+            color: #6552b8 !important;
+            stroke: #6552b8 !important;
+            fill: none !important;
+        }
+        [data-testid="stTextInput"] button:focus-visible {
+            outline: 2px solid #8a70ed !important;
+            outline-offset: 2px !important;
         }
         [data-testid="stAlert"] {
             border-radius: 12px;

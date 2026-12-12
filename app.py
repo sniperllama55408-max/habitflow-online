@@ -136,6 +136,58 @@ st.markdown("""
         border-radius: 13px;
     }
     [data-testid="stAlert"] { border-radius: 13px; }
+
+    /* Refined interactive controls and keyboard accessibility. */
+    [data-testid="stCheckbox"] label,
+    [data-testid="stRadio"] label,
+    [data-testid="stToggle"] label {
+        color: #45405e !important;
+    }
+    [data-testid="stCheckbox"] [data-baseweb="checkbox"] > div,
+    [data-testid="stRadio"] [data-baseweb="radio"] > div {
+        border-color: #b9addf !important;
+    }
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+    [data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+        min-height: 42px;
+    }
+    [data-testid="stPopover"] button,
+    [data-testid="stDateInput"] button,
+    [data-testid="stTimeInput"] button {
+        color: #6552b8 !important;
+    }
+    [data-testid="stSlider"] [role="slider"] {
+        box-shadow: 0 0 0 3px rgba(118,88,233,0.12);
+    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible,
+    [role="combobox"]:focus-visible, [role="slider"]:focus-visible {
+        outline: 2px solid #8a70ed !important;
+        outline-offset: 2px !important;
+    }
+    [data-testid="stButton"] button,
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stFormSubmitButton"] button {
+        transition: background 150ms ease, border-color 150ms ease,
+                    box-shadow 150ms ease, transform 150ms ease;
+    }
+    [data-testid="stButton"] button:hover,
+    [data-testid="stDownloadButton"] button:hover,
+    [data-testid="stFormSubmitButton"] button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 9px 22px rgba(104,86,219,0.14);
+    }
+    [data-testid="stSidebar"] [data-testid="stButton"] button {
+        width: 100%;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            scroll-behavior: auto !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+
     hr { border-color: rgba(118,88,233,0.14); }
     @media (max-width: 760px) {
         .block-container { padding: 1.25rem 0.9rem 2rem 0.9rem; }
