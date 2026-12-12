@@ -708,7 +708,7 @@ with tab_analytics:
                     "Date": d,
                     # Blank means the habit did not exist yet.
                     "Completed": (
-                        int(d in done_days) if d >= created_on else None
+                        int(d in done_days) if d >= created_on else float("nan")
                     ),
                 })
 
