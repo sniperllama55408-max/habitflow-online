@@ -44,6 +44,57 @@ st.markdown("""
         border-right: 1px solid rgba(125,108,180,0.14);
     }
     .block-container { max-width: 1320px; padding-top: 2.2rem; padding-bottom: 3rem; }
+
+    /* Responsive dashboard polish */
+    [data-testid="stProgress"] > div > div {
+        background: linear-gradient(90deg, #7658e9, #438ee6) !important;
+        border-radius: 999px !important;
+    }
+    [data-testid="stProgress"] > div {
+        background: rgba(118,88,233,0.12) !important;
+        border-radius: 999px !important;
+        min-height: 10px;
+    }
+    [data-testid="stMetric"] {
+        transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    [data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 34px rgba(75,65,125,0.12);
+    }
+    [data-testid="stDataFrame"] {
+        border: 1px solid #e9e4f4;
+        overflow: hidden;
+    }
+    [data-testid="stExpander"] summary {
+        color: #51418f !important;
+        font-weight: 650 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
+        color: #674bd2 !important;
+        letter-spacing: -0.04em;
+    }
+    [data-testid="stSidebar"] [data-testid="stAlert"] {
+        border: 1px solid #e7e1f7;
+        background: #f8f6ff;
+    }
+    .hf-dashboard-welcome { min-width: 0; }
+    .hf-dashboard-welcome > div:first-child { min-width: 0; }
+    @media (max-width: 760px) {
+        .hf-dashboard-welcome {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 1.1rem 1.15rem;
+            border-radius: 17px;
+        }
+        .hf-welcome-date { width: 100%; text-align: left; }
+        [data-testid="stMetric"] { padding: 13px; border-radius: 14px; }
+        [data-testid="stTabs"] [data-baseweb="tab-list"] { gap: 0.1rem; }
+        [data-testid="stTabs"] button[role="tab"] {
+            padding: 0.55rem 0.65rem;
+            font-size: 0.86rem;
+        }
+    }
     .hf-dashboard-welcome {
         position: relative;
         overflow: hidden;
@@ -244,6 +295,8 @@ if current_user is None:
 USER_ID = current_user["id"]
 supabase = get_supabase_client()
 
+st.sidebar.markdown("## ✨ HabitFlow")
+st.sidebar.caption("Your personal progress space")
 st.sidebar.success(f"Signed in as **{current_user['username']}**")
 if st.sidebar.button("Log out"):
     st.session_state.pop("user", None)
@@ -538,7 +591,6 @@ with tab_analytics:
 
         a, b, c = st.columns(3)
         a.metric("Overall completion", f"{overall}%")
-        a.metric if False else None
         b.metric("Completions recorded", total_done)
         c.metric("Top habit", best_habit)
 
