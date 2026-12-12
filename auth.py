@@ -460,6 +460,27 @@ def _render_auth_styles():
         [data-testid="stAlert"] {
             border-radius: 12px;
         }
+        /* Direct styling for Streamlit's password visibility control. */
+        [data-testid="stPasswordVisibilityButton"],
+        [data-testid="stPasswordVisibilityButton"]:hover,
+        [data-testid="stPasswordVisibilityButton"]:focus,
+        [data-testid="stPasswordVisibilityButton"]:active {
+            color: #6552b8 !important;
+            background: #f0edff !important;
+            background-color: #f0edff !important;
+            border: 1px solid #e4defa !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stPasswordVisibilityButton"] svg,
+        [data-testid="stPasswordVisibilityButton"] svg path {
+            color: #6552b8 !important;
+            stroke: #6552b8 !important;
+        }
+        [data-testid="stPasswordVisibilityButton"]:focus-visible {
+            outline: 2px solid #8a70ed !important;
+            outline-offset: 2px !important;
+        }
+
         .hf-footnote {
             color: #8b849f !important;
             text-align: center;
