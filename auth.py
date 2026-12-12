@@ -257,6 +257,23 @@ def _render_auth_styles():
             color: #77718d !important;
         }
 
+        /* Precisely target the authentication card that contains the tabs.
+           :has() avoids styling unrelated bordered containers elsewhere. */
+        [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stTabs"]),
+        [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stTabs"]) > div,
+        [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stTabs"]) > div > div,
+        [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stTabs"]) [data-testid="stVerticalBlock"] {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stTabs"]) {
+            border: 1px solid #ffffff !important;
+            border-radius: 25px !important;
+            box-shadow: 0 24px 75px rgba(79, 67, 139, 0.16) !important;
+        }
+
         /* Keep the form itself visually seamless inside the white card. */
         [data-testid="stForm"] {
             background: transparent !important;
@@ -355,6 +372,31 @@ def _render_auth_styles():
         [data-testid="stTextInput"] button:focus-visible {
             outline: 2px solid #8a70ed !important;
             outline-offset: 2px !important;
+        }
+        /* Explicitly reset Streamlit/BaseWeb icon-button defaults. */
+        [data-testid="stTextInput"]:has(input[type="password"]) button {
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            color: #6552b8 !important;
+            background: #f0edff !important;
+            background-color: #f0edff !important;
+            border: 1px solid #e4defa !important;
+            border-radius: 0 10px 10px 0 !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stTextInput"]:has(input[type="password"]) button > *,
+        [data-testid="stTextInput"]:has(input[type="password"]) button::before,
+        [data-testid="stTextInput"]:has(input[type="password"]) button::after {
+            color: #6552b8 !important;
+            background: #f0edff !important;
+            background-color: #f0edff !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stTextInput"]:has(input[type="password"]) button svg,
+        [data-testid="stTextInput"]:has(input[type="password"]) button svg path {
+            color: #6552b8 !important;
+            stroke: #6552b8 !important;
+            fill: none !important;
         }
         [data-testid="stAlert"] {
             border-radius: 12px;
