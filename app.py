@@ -44,6 +44,41 @@ st.markdown("""
         border-right: 1px solid rgba(125,108,180,0.14);
     }
     .block-container { max-width: 1320px; padding-top: 2.2rem; padding-bottom: 3rem; }
+    .hf-dashboard-welcome {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 0.6rem 0 1.6rem;
+        padding: 1.35rem 1.6rem;
+        border: 1px solid rgba(255,255,255,0.92);
+        border-radius: 20px;
+        background: linear-gradient(110deg, rgba(255,255,255,0.94), rgba(246,242,255,0.94) 58%, rgba(237,247,255,0.94));
+        box-shadow: 0 12px 34px rgba(75,65,125,0.09);
+    }
+    .hf-dashboard-welcome h2 {
+        margin: 0 0 0.25rem;
+        color: #302a4b;
+        font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+        letter-spacing: -0.045em;
+    }
+    .hf-dashboard-welcome p {
+        margin: 0;
+        color: #77718d;
+        font-size: 0.94rem;
+    }
+    .hf-welcome-date {
+        flex: 0 0 auto;
+        padding: 0.65rem 0.9rem;
+        border: 1px solid #e7e1f7;
+        border-radius: 13px;
+        background: rgba(255,255,255,0.78);
+        color: #6552b8;
+        font-weight: 700;
+        text-align: center;
+    }
     h1, h2, h3, h4, h5, p, label, [data-testid="stMarkdownContainer"] {
         color: #302a4b;
     }
@@ -314,6 +349,29 @@ today = date.today()
 
 habits = get_habits()
 completions = get_completions()
+
+# A small personalized welcome panel at the top of the signed-in dashboard.
+import html
+today_key = date.today().isoformat()
+today_done = (
+    completions.loc[completions["day"] == today_key, "habit_id"].nunique()
+    if not completions.empty else 0
+)
+active_count = len(habits)
+welcome_name = html.escape(str(current_user.get("username") or "there"))
+welcome_date = date.today().strftime("%A, %d %B %Y")
+st.markdown(
+    f"""
+    <section class="hf-dashboard-welcome">
+        <div>
+            <h2>Welcome back, {welcome_name} ✨</h2>
+            <p>{today_done} of {active_count} habits completed today. Small steps add up.</p>
+        </div>
+        <div class="hf-welcome-date">{welcome_date}</div>
+    </section>
+    """,
+    unsafe_allow_html=True,
+)
 
 tab_today, tab_analytics, tab_manage, tab_backup = st.tabs([
     "☀️ Daily Tracker",
