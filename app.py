@@ -557,6 +557,11 @@ with tab_analytics:
             & (completions["day"] <= end_day)
         ].copy()
 
+        # Only count currently active habits in the active-habit analytics.
+        period_data = period_data[
+            period_data["habit_id"].isin(habits["id"])
+        ].copy()
+
         total_possible = len(habits) * period_days
         total_done = len(period_data)
         overall = (
@@ -1021,6 +1026,19 @@ with tab_analytics:
             zip(completions["habit_id"], completions["day"])
         )
 
+        # Parse creation dates once. Supabase may return a date or a
+        # timestamp string depending on the column type.
+        habit_created_on = {}
+        for _, habit in habits.iterrows():
+            created_value = pd.to_datetime(
+                habit["created_at"], errors="coerce"
+            )
+            habit_created_on[int(habit["id"])] = (
+                created_value.date()
+                if not pd.isna(created_value)
+                else date.today()
+            )
+
         def calculate_window_rate(window_start, window_end):
             window_dates = [
                 window_start + timedelta(days=i)
@@ -1030,21 +1048,17 @@ with tab_analytics:
             # Only count habits that existed by each day.
             possible = sum(
                 1
-                for _, habit in habits.iterrows()
+                for created_on in habit_created_on.values()
                 for d in window_dates
-                if date.fromisoformat(str(habit["created_at"])) <= d
+                if created_on <= d
             )
 
             actual = sum(
-                1 for hid, d in all_pairs
+                1
+                for hid, d in all_pairs
                 if window_start <= d <= window_end
-                and any(
-                    int(habit["id"]) == hid
-                    and date.fromisoformat(
-                        str(habit["created_at"])
-                    ) <= d
-                    for _, habit in habits.iterrows()
-                )
+                and hid in habit_created_on
+                and habit_created_on[hid] <= d
             )
 
             return round(100 * actual / possible) if possible else 0
