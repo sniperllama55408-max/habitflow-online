@@ -358,6 +358,24 @@ def _render_auth_styles():
         [data-testid="stFormSubmitButton"] button span {
             color: #ffffff !important;
         }
+        /* Password field trailing control: override the input root as well as the eye button. */
+        [data-testid="stTextInput"] [class*="stTextInputRootElement"],
+        [data-testid="stTextInput"] [class*="stTextInputRootElement"] > *,
+        [data-testid="stTextInput"] [class*="stTextInputRootElement"] button,
+        [data-testid="stTextInput"] [class*="stTextInputRootElement"] button > * {
+            background: #f0edff !important;
+            background-color: #f0edff !important;
+            background-image: none !important;
+            color: #6552b8 !important;
+            border-color: #e4defa !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stTextInput"] [class*="stTextInputRootElement"] button svg,
+        [data-testid="stTextInput"] [class*="stTextInputRootElement"] button svg path {
+            color: #6552b8 !important;
+            stroke: #6552b8 !important;
+            fill: none !important;
+        }
         /* Streamlit's password visibility control uses nested BaseWeb
            elements; style the button and its inner surface to avoid dark blocks. */
         [data-testid="stTextInput"] button,
