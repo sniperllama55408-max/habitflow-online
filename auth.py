@@ -273,6 +273,22 @@ def _render_auth_styles():
             border-radius: 25px !important;
             box-shadow: 0 24px 75px rgba(79, 67, 139, 0.16) !important;
         }
+        /* Stable, unique class assigned to the authentication container. */
+        .st-key-hf-auth-card,
+        .st-key-hf-auth-card > div,
+        .st-key-hf-auth-card [data-testid="stVerticalBlock"] {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            background-image: none !important;
+            opacity: 1 !important;
+        }
+        .st-key-hf-auth-card {
+            border: 1px solid #ffffff !important;
+            border-radius: 25px !important;
+            box-shadow: 0 24px 75px rgba(79, 67, 139, 0.16) !important;
+            padding: 1.6rem 1.65rem 1.3rem 1.65rem !important;
+            isolation: isolate !important;
+        }
 
         /* Keep the form itself visually seamless inside the white card. */
         [data-testid="stForm"] {
@@ -398,6 +414,19 @@ def _render_auth_styles():
             stroke: #6552b8 !important;
             fill: none !important;
         }
+        /* BaseWeb places the visibility control in a trailing input adornment.
+           Style that complete adornment, not only the button element. */
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] > div:last-child,
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] > div:last-child *,
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] > div:last-child button,
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] > div:last-child button > * {
+            background: #f0edff !important;
+            background-color: #f0edff !important;
+            background-image: none !important;
+            color: #6552b8 !important;
+            border-color: #e4defa !important;
+            box-shadow: none !important;
+        }
         [data-testid="stAlert"] {
             border-radius: 12px;
         }
@@ -457,7 +486,7 @@ def show_authentication():
         )
 
     with right:
-        with st.container(border=True):
+        with st.container(border=True, key="hf-auth-card"):
             st.markdown("### Welcome to HabitFlow")
             st.caption("Create your free account or sign in to continue.")
 
