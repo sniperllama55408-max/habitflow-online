@@ -432,6 +432,18 @@ def _render_auth_styles():
             stroke: #6552b8 !important;
             fill: none !important;
         }
+        /* Fallback for Streamlit versions that paint the password eye on a nested wrapper. */
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"],
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] *,
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] *::before,
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] *::after {
+            background-color: #f0edff !important;
+            background-image: none !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] input {
+            background-color: #fbfaff !important;
+        }
         /* BaseWeb places the visibility control in a trailing input adornment.
            Style that complete adornment, not only the button element. */
         [data-testid="stTextInput"]:has(input[type="password"]) [data-baseweb="input"] > div:last-child,
