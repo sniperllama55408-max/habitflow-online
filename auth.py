@@ -226,6 +226,8 @@ def _render_auth_styles():
         }
 
         /* Registration / login panel */
+        /* The auth panel is a bordered Streamlit container. Force both
+           its outer shell and inner layout layers to remain opaque white. */
         [data-testid="stVerticalBlockBorderWrapper"] {
             background: #ffffff !important;
             background-color: #ffffff !important;
@@ -235,6 +237,15 @@ def _render_auth_styles():
             box-shadow: 0 24px 75px rgba(79, 67, 139, 0.16) !important;
             padding: 1.6rem 1.65rem 1.3rem 1.65rem !important;
             backdrop-filter: none !important;
+            opacity: 1 !important;
+            isolation: isolate !important;
+        }
+        [data-testid="stVerticalBlockBorderWrapper"] > div,
+        [data-testid="stVerticalBlockBorderWrapper"] > div > div,
+        [data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] {
+            background: #ffffff !important;
+            background-color: #ffffff !important;
+            background-image: none !important;
             opacity: 1 !important;
         }
         [data-testid="stVerticalBlockBorderWrapper"] h3,
@@ -314,19 +325,29 @@ def _render_auth_styles():
         [data-testid="stFormSubmitButton"] button span {
             color: #ffffff !important;
         }
+        /* Streamlit's password visibility control uses nested BaseWeb
+           elements; style the button and its inner surface to avoid dark blocks. */
         [data-testid="stTextInput"] button,
         [data-testid="stTextInput"] button:hover,
         [data-testid="stTextInput"] button:focus,
-        [data-testid="stTextInput"] div[data-baseweb="input"] button {
+        [data-testid="stTextInput"] button:active,
+        [data-testid="stTextInput"] [data-baseweb="input"] button,
+        [data-testid="stTextInput"] [data-baseweb="input"] button > div,
+        [data-testid="stTextInput"] [data-baseweb="input"] > div:last-child,
+        [data-testid="stTextInput"] [data-baseweb="button"],
+        [data-testid="stTextInput"] [data-baseweb="button"] > div {
             color: #6552b8 !important;
             background: #f0edff !important;
             background-color: #f0edff !important;
+            background-image: none !important;
             border: 1px solid #e4defa !important;
             border-left: 1px solid #e4defa !important;
             border-radius: 0 10px 10px 0 !important;
             box-shadow: none !important;
+            opacity: 1 !important;
         }
-        [data-testid="stTextInput"] button svg {
+        [data-testid="stTextInput"] button svg,
+        [data-testid="stTextInput"] button svg path {
             color: #6552b8 !important;
             stroke: #6552b8 !important;
             fill: none !important;
