@@ -457,8 +457,26 @@ def _render_auth_styles():
             border-color: #e4defa !important;
             box-shadow: none !important;
         }
+        /* Keep Streamlit messages readable in the light Aurora theme. */
         [data-testid="stAlert"] {
-            border-radius: 12px;
+            background: #fff1f4 !important;
+            background-color: #fff1f4 !important;
+            border: 1px solid #f4cbd5 !important;
+            border-left: 4px solid #d95b78 !important;
+            border-radius: 12px !important;
+            color: #76283d !important;
+            box-shadow: 0 5px 16px rgba(115, 40, 61, 0.07) !important;
+        }
+        [data-testid="stAlert"] *,
+        [data-testid="stAlert"] p,
+        [data-testid="stAlert"] span,
+        [data-testid="stAlert"] div {
+            color: #76283d !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stAlert"] svg {
+            color: #bd4565 !important;
+            fill: #bd4565 !important;
         }
         /* Direct styling for Streamlit's password visibility control. */
         [data-testid="stPasswordVisibilityButton"],
