@@ -472,7 +472,17 @@ def _render_auth_styles():
         [data-testid="stAlert"] span,
         [data-testid="stAlert"] div {
             color: #76283d !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            background-image: none !important;
             opacity: 1 !important;
+        }
+        [data-testid="stAlert"] > div,
+        [data-testid="stAlert"] [data-baseweb="notification"],
+        [data-testid="stAlert"] [role="alert"] {
+            background: #fff1f4 !important;
+            background-color: #fff1f4 !important;
+            color: #76283d !important;
         }
         [data-testid="stAlert"] svg {
             color: #bd4565 !important;
